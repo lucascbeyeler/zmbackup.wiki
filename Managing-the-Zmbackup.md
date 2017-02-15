@@ -1,6 +1,6 @@
 # Zmbackup Structure
 
-Zmbackup structure is maintaned only by three files: zmbackup itself, zmbackup.conf, and sessions.txt. Below the is a explanation of each of the files and what each one of them does in your environment.
+Zmbackup structure is maintaned only by three files: zmbackup itself, zmbackup.conf, and sessions.txt. Below there is a explanation for each one of the files and what it does in your environment.
 
 ## zmbackup
 
