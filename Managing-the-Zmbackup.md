@@ -16,3 +16,5 @@ The first one is the Full Backup, where it does a backup of everything the user 
     zmprov mc <COS> zimbraPrefIncludeSpamInSearch TRUE
 
 When you execute any kind of backup, the first thing zmbackup will do is search if exist a backup in that day for the account. If exist, the zmbackup will not execute again and will only return for you the information that there is a valid backup already done in the day for that account. If no backup was done for the account, then the zmbackup will export all the LDAP entry for each account you choose to do, or all the accounts if the field wasn't specified. Only after this the zmbackup will start the backup of all the mail accounts and store each one of them inside a temporary folder, that in the end will be renamed to "full-YYYYmmddHHMMSS".
+
+The backup process will be executed using GNU parallel, a software that execute various scripts or commands at the same time. The benefit compared to "&" is that parallel manage when a process end and when a new one should be started. At the end of the process, a e-mail containing the result of the process is sended to the admin account, or the account you configured in EMAIL_NOTIFY.
