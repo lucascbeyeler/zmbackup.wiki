@@ -18,3 +18,28 @@ The first one is the Full Backup, where it does a backup of everything the user 
 When you execute any kind of backup, the first thing zmbackup will do is search if exist a backup in that day for the account. If exist, the zmbackup will not execute again and will only return for you the information that there is a valid backup already done in the day for that account. If no backup was done for the account, then the zmbackup will export all the LDAP entry for each account you choose to do, or all the accounts if the field wasn't specified. Only after this the zmbackup will start the backup of all the mail accounts and store each one of them inside a temporary folder, that in the end will be renamed to "full-YYYYmmddHHMMSS".
 
 The backup process will be executed using GNU parallel, a software that execute various scripts or commands at the same time. The benefit compared to "&" is that parallel manage when a process end and when a new one should be started. At the end of the process, a e-mail containing the result of the process is sended to the admin account, or the account you configured in EMAIL_NOTIFY.
+
+### Incremental Backup
+
+Same as the Full Backup, but with only one difference: to execute a Incremental Backup you need to have at least one Full Backup. If you don't have one, the zmbackup will execute a Full Backup in the place. The rules for the incremental is: download everything from the server after the last time a backup action (incremental or full) happened. This information is stored inside /backup/sessions.txt, so, if you lost this file, zmbackup will execute a Full Backup and will lost his capabilities to recover old backups. This kind of backup is stored inside the folder "inc-YYYYmmddHHMMSS"
+
+### Distribution List Backup
+
+This one is different from the others, because the only thing that need to be exported is the LDAP entry. A LDIFF containing the Distribution List and their members is save inside a folder called "distlist-YYYYmmddHHMMSS".
+
+### Restore LDAP
+
+Zmbackup has a big major difference compared zmbkpose when it does the restore: Zmbackup will not restore the LDAP if you don't explicit ask it to do it. This was made because sometimes you don't want to restore the LDAP, but there is a great chance that you want to restore the messages from some account. Zmbkpose always restore the LDAP, wherever you want or not. Because of this some modifications made before the restore will be lost. Zmbackup doesn't have this problem, so you only ask to restore a session and say if it will be a LDAP restore or a Mail restore.
+
+When the zmbackup restore the LDAP, the first thing he does is delete the account. So, if you are using the webmail during this restore, **your session will be expired**. Save any e-mail you are writing before doing this, or your editions will be lost.
+
+### Restore MAIL
+
+This one is a little tricky, because Zimbra API is **slow for restoring messages** because it will try to download and save file by file inside the server, besides it will execute some checks to see if the message already exist. So accounts with big e-mails will be more quickly to import than accounts with a bunch of 4k messages.
+
+From the zmbackup part, when you ask a restore using a incremental session ID or a full session ID, the script will act in different ways. When you execute a full restore, the zmbackup will check if there is incremental backups after this full. If exist, it will restore the backup from the most recently incremental backup before a full backup until reach the full backup you asked to restore. It will be something like this:
+
+    zmbackup -r -m full-123450000
+    inc-123456789 -> inc-123456780 -> inc-123456700 -> inc-123456000 -> full-123450000
+
+When you ask for a Incremental Restore, only this incremental will be restored. This is made because the incremental is only part of the backup, and if you asked for a incremental restore, the chance that you don't need all the files is high.
