@@ -2,11 +2,11 @@
 
 Zmbackup structure is maintaned only by three files: zmbackup itself, zmbackup.conf, and sessions.txt. Below there is a explanation for each one of the files and what it does in your environment.
 
-## zmbackup
+## Zmbackup
 
 The first one is the zmbackup script itself, where you going to open only when you need to make some modifications by your own. The script is stored inside /usr/local/bin and only the zimbra user can execute it. This is made as a design choice: the zimbra user is the only one that has the .bashrc with the correctly $PATH configured, and is easy to maintain and give support if I only load the this file. Synacor change from time to time the path for the zimbra and ldap binary.
 
-When you execute zmbackup, you have three choices of backup: full, incremental, and distribution list. Each one of the options have a different behavior.
+When you execute zmbackup, you have three choices of backup and restores: full, incremental, and distribution list. Each one of the options have a different behavior.
 
 ### Full Backup
 
@@ -43,3 +43,11 @@ From the zmbackup part, when you ask a restore using a incremental session ID or
     inc-123456789 -> inc-123456780 -> inc-123456700 -> inc-123456000 -> full-123450000
 
 When you ask for a Incremental Restore, only this incremental will be restored. This is made because the incremental is only part of the backup, and if you asked for a incremental restore, the chance that you don't need all the files is high.
+
+## Zmbackup.conf
+
+This file is used to store the configurations for zmbackup, like the number of threads it will use during the backup and restore process, LDAP Server location, user and password, and other options. For more information about each option, please open the article about zmbackup.conf.
+
+## Session.txt
+
+This is the zmbackup database: here it will store each backup that has being executed, when was executed, and which kind of backup is. Don't worry with the size of this file so much: if you exclude a old backup with zmbackup, the sessions.txt will be updated too. The only problem is if you delete the backup with your hands, exclude the session.txt, or stop in the middle of the process the zmbackup: in both cases you will end with a broken sessions.txt, and at this moment zmbackup has no feature to recovery the file.
