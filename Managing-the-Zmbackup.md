@@ -1,6 +1,6 @@
 # Zmbackup Structure
 
-Zmbackup structure is maintaned only by three files: zmbackup itself, zmbackup.conf, and sessions.txt. Below there is a explanation for each one of the files and what it does in your environment.
+Zmbackup structure is maintained only by five files and a folder: zmbackup itself, zmbackup.conf, sessions.txt, zmhousekeep, zmbackup.cron, and zmbackup lib folder. Below there is a explanation for each one of the files and what it does in your environment.
 
 ## Zmbackup
 
@@ -50,4 +50,21 @@ This file is used to store the configurations for zmbackup, like the number of t
 
 ## Session.txt
 
-This is the zmbackup database: here it will store each backup that has being executed, when was executed, and which kind of backup is. Don't worry with the size of this file so much: if you exclude a old backup with zmbackup, the sessions.txt will be updated too. The only problem is if you delete the backup with your hands, exclude the session.txt, or stop in the middle of the process the zmbackup: in both cases you will end with a broken sessions.txt, and at this moment zmbackup has no feature to recovery the file.
+This is the zmbackup database: here it will store each backup that has being executed, when was executed, and which kind of backup is. Don't worry with the size of this file so much: if you exclude an old backup with zmbackup, the sessions.txt will be updated too. The only problem is if you delete the backup with your hands, exclude the session.txt, or stop in the middle of the process the zmbackup: in both cases you will end with a broken sessions.txt, and at this moment zmbackup has no feature to recovery the file.
+
+## zmbackup.cron
+
+This is where you schedule the backup and the rotation activity. This file is stored inside /etc/cron.d and already has some default values. These default values are:
+* **Full Backup:** Every Sunday at 1 AM;
+* **Incremental Backup:** From Monday to Saturday at 1 AM;
+* **Alias:** Every day at 1 AM;
+* **Distribution List:** Every day at 1 AM
+* **Backup Rotation:** Every day at Midnight
+
+## zmbackup lib
+
+All files used as lib or classes for Zmbackup are stored inside "/usr/local/share/zmbackup". In this momento, only the zmbackup-validate-config-file stay there.
+
+# zmhousekeep
+
+This script runs and clean all old backups and empty files inside your backup directory. To inform how many days this script should keep for backups, please edit the zmbackup.conf and change the field **ROTATE_TIME** for whorever value you want in days.
