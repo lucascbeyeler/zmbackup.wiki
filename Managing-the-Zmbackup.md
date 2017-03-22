@@ -63,7 +63,7 @@ This is where you schedule the backup and the rotation activity. This file is st
 
 ## zmbackup lib
 
-All files used as lib or classes for Zmbackup are stored inside "/usr/local/share/zmbackup". In this momento, only the zmbackup-validate-config-file stay there.
+All files used as lib or classes for Zmbackup are stored inside "/usr/local/share/zmbackup". At this moment, only the zmbackup-validate-config-file stay there.
 
 # zmhousekeep
 
